@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   # The repository has only workflows, action.yml and shell, so `actions` is the
-  # one language to analyze. tests/fixtures/code is vulnerable on purpose.
+  # one language to analyze.
   analyze:
     name: Analyze (actions)
     runs-on: ubuntu-latest
@@ -34,12 +34,12 @@ jobs:
           persist-credentials: false
 
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@v4.39.5
+        uses: github/codeql-action/init@v4.39.6
         with:
           languages: actions
           build-mode: none
 
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@v4.39.5
+        uses: github/codeql-action/analyze@v4.39.6
         with:
           category: /language:actions
